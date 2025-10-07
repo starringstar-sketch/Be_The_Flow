@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8-Week Calisthenics Mastery Roadmap</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .roadmap-card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .roadmap-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 20px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -3px rgba(0, 0, 0, 0.08);
+        }
+        .exercise-item {
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+        .exercise-item:hover {
+            background-color: #f9fafb;
+        }
+        /* Styling for the modal backdrop */
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Modal for Exercise Details (Hidden by Default) -->
+    <div id="exercise-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop">
+        <div class="bg-white rounded-xl shadow-2xl p-6 w-11/12 max-w-lg mx-auto transform transition-all duration-300 scale-100">
+            <h3 id="modal-title" class="text-3xl font-bold text-indigo-700 mb-4"></h3>
+            <div class="flex flex-col md:flex-row gap-4 mb-4">
+                <img id="modal-image" src="" alt="Exercise Visualization" class="w-full md:w-1/2 h-40 object-cover rounded-lg shadow-md bg-gray-200">
+                <div class="w-full md:w-1/2">
+                    <p class="text-sm font-semibold text-gray-600 mb-1">Sets/Reps:</p>
+                    <p id="modal-details" class="text-gray-800 text-lg font-medium mb-3"></p>
+                </div>
+            </div>
+            <p class="text-sm font-semibold text-gray-600 mb-1">Instructions:</p>
+            <p id="modal-instructions" class="text-gray-700 text-base leading-relaxed mb-6"></p>
+
+            <button onclick="closeModal()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg transition duration-150">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <header class="text-center mb-10">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 mb-2">
+            8-Week Calisthenics Mastery Roadmap
+        </h1>
+        <p class="text-xl text-indigo-600 font-semibold">Goal: Strength, Endurance, Flexibility, & Planche Foundation</p>
+        <p class="mt-4 text-gray-600 max-w-3xl mx-auto">Click on any exercise below to see detailed form instructions and visualize the movement.</p>
+    </header>
+
+    <!-- Roadmap Content -->
+    <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+
+        <!-- Day 1 Card -->
+        <section class="roadmap-card bg-white rounded-xl p-6 border-t-4 border-indigo-500">
+            <h2 class="text-2xl font-bold mb-3 text-gray-700">Day 1: Upper Body Strength + Planche Prep</h2>
+            <p class="text-sm text-gray-500 mb-4">Focus: Pushing strength, static hold foundation</p>
+            <ul class="space-y-2">
+                <li class="exercise-item p-2 rounded-lg" data-exercise="pushups">Push-ups: 4 sets of 12-15 reps</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="dips">Dips: 3 sets of 8-12 reps</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="pikepushups">Pike Push-ups: 3 sets of 8-10 reps</li>
+                <li class="exercise-item p-2 rounded-lg bg-yellow-100/50" data-exercise="pseudoplanchepushups">**Planche Prep:** Pseudo Planche Push-ups: 3 sets of 8-10 reps</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="handstand30s">Handstand Practice: 3 attempts of 30 seconds (wall or freestanding)</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="shoulderdislocates">Shoulder Dislocates (Mobility): 3 sets of 10 reps</li>
+            </ul>
+        </section>
+
+        <!-- Day 2 Card -->
+        <section class="roadmap-card bg-white rounded-xl p-6 border-t-4 border-indigo-500">
+            <h2 class="text-2xl font-bold mb-3 text-gray-700">Day 2: Lower Body Strength + Mobility</h2>
+            <p class="text-sm text-gray-500 mb-4">Focus: Leg strength, foundational flexibility</p>
+            <ul class="space-y-2">
+                <li class="exercise-item p-2 rounded-lg" data-exercise="squats">Bodyweight Squats: 4 sets of 15-20 reps</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="lunges">Lunges: 3 sets of 10-12 reps per leg</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="glutebridges">Glute Bridges: 4 sets of 15-20 reps</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="laterallegraises">Lateral Leg Raises: 3 sets of 15-20 reps per side (Outer Thigh)</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="hipflexorstretch">Hip Flexor Stretch (Mobility): Hold for 30 seconds per side</li>
+            </ul>
+        </section>
+
+        <!-- Day 3 Card -->
+        <section class="roadmap-card bg-white rounded-xl p-6 border-t-4 border-indigo-500">
+            <h2 class="text-2xl font-bold mb-3 text-gray-700">Day 3: Full-Body Flexibility & Recovery</h2>
+            <p class="text-sm text-gray-500 mb-4">Focus: Flexibility for all muscles (no equipment)</p>
+            <ul class="space-y-2">
+                <li class="exercise-item p-2 rounded-lg" data-exercise="necktilts">Neck Tilts & Circles: 3 sets of 10 reps each direction</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="spinaltwists">Supine Spinal Twists: Hold 30 seconds per side (Lower Back/Glutes)</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="butterflystretch">Butterfly Stretch: Hold for 45 seconds (Inner Thighs/Hips)</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="dynamicstretching">Dynamic Stretching Routine (10-15 minutes)</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="boxbreathing">Breathing Techniques: Box breathing (5 minutes)</li>
+            </ul>
+        </section>
+
+        <!-- Day 4 Card -->
+        <section class="roadmap-card bg-white rounded-xl p-6 border-t-4 border-indigo-500">
+            <h2 class="text-2xl font-bold mb-3 text-gray-700">Day 4: Upper Body Strength + Planche Prep</h2>
+            <p class="text-sm text-gray-500 mb-4">Focus: Pulling movements, upper body strength</p>
+            <ul class="space-y-2">
+                <li class="exercise-item p-2 rounded-lg" data-exercise="pullups">Pull-ups (Assisted if needed): 4 sets of 5-8 reps</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="diamondpushups">Diamond Push-ups: 3 sets of 10-12 reps</li>
+                <li class="exercise-item p-2 rounded-lg bg-yellow-100/50" data-exercise="pseudoplanchepushups">**Planche Prep:** Pseudo Planche Push-ups: 3 sets of 8-10 reps</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="chinups">Chin-ups: 3 sets of 6-8 reps</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="handstand30s">Handstand Practice: 3 attempts of 30 seconds</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="tricepstretch">Tricep Stretch (Mobility): Hold for 20 seconds per side</li>
+            </ul>
+        </section>
+
+        <!-- Day 5 Card -->
+        <section class="roadmap-card bg-white rounded-xl p-6 border-t-4 border-indigo-500">
+            <h2 class="text-2xl font-bold mb-3 text-gray-700">Day 5: Lower Body Strength + Core Stability</h2>
+            <p class="text-sm text-gray-500 mb-4">Focus: Lower body, core strength</p>
+            <ul class="space-y-2">
+                <li class="exercise-item p-2 rounded-lg" data-exercise="bulgariansplitsquats">Bulgarian Split Squats: 3 sets of 8-12 reps per leg</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="pistolsquats">Pistol Squats (Progression): 3 sets of 5-6 reps per leg</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="legraises">Leg Raises: 4 sets of 12-15 reps</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="plank">Plank: 3 sets of 30-60 seconds</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="catcow">Cat-Cow Stretch (Mobility): Hold for 20 seconds</li>
+            </ul>
+        </section>
+
+        <!-- Day 6 Card -->
+        <section class="roadmap-card bg-white rounded-xl p-6 border-t-4 border-indigo-500">
+            <h2 class="text-2xl font-bold mb-3 text-gray-700">Day 6: Advanced Mobility + Handstand Prep</h2>
+            <p class="text-sm text-gray-500 mb-4">Focus: Deep hip, back, and shoulder flexibility</p>
+            <ul class="space-y-2">
+                <li class="exercise-item p-2 rounded-lg" data-exercise="seatedforwardfold">Seated Forward Fold: Hold 45 seconds (Hamstrings/Low Back)</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="threadtheneedle">Thread the Needle: Hold 30 seconds per side (Upper Back/Shoulders)</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="shoulderwristmobility">Shoulder and Wrist Mobility: 10 minutes of stretching</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="handstand45s">Handstand Practice: 3 sets of 45 seconds</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="pancake">Hip and Back Flexibility (Pancake): Hold 60 seconds</li>
+            </ul>
+        </section>
+
+        <!-- Day 7 Card -->
+        <section class="roadmap-card bg-white rounded-xl p-6 border-t-4 border-indigo-500 lg:col-start-2">
+            <h2 class="text-2xl font-bold mb-3 text-gray-700">Day 7: Rest or Active Recovery</h2>
+            <p class="text-sm text-gray-500 mb-4">Focus: Total rest or light movement</p>
+            <ul class="space-y-2">
+                <li class="exercise-item p-2 rounded-lg" data-exercise="lightyoga">Light Yoga (30 minutes) focusing on full-body flexibility</li>
+                <li class="exercise-item p-2 rounded-lg" data-exercise="deepbreathing">Breathing Techniques: Deep breathing to relax muscles</li>
+                <li class="p-2 text-gray-700 font-semibold">Rest: Full day of no strenuous activity.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- JavaScript for Modal and Exercise Data -->
+    <script>
+        // Data for all exercises
+        const exerciseData = {
+            pushups: {
+                title: "Push-ups",
+                details: "4 sets of 12-15 reps",
+                instructions: "Start in a plank position. Lower your chest toward the floor by bending your elbows, keeping your body in a straight line from head to heels. Push back up forcefully. Focus on tucking your pelvis (hollow body) and keeping elbows close (45-degree angle) for optimal chest and tricep engagement.",
+                img: "https://placehold.co/400x400/0f172a/e5e7eb?text=PUSH-UP+FORM"
+            },
+            dips: {
+                title: "Dips",
+                details: "3 sets of 8-12 reps",
+                instructions: "Use parallel bars or strong chairs. Lower your body until your shoulders are slightly below your elbows. Keep your body vertical (for triceps) or lean slightly forward (for chest). Lock your arms out at the top. Ensure shoulders are depressed and protracted.",
+                img: "https://placehold.co/400x400/312e81/e5e7eb?text=DIP+FORM"
+            },
+            pikepushups: {
+                title: "Pike Push-ups",
+                details: "3 sets of 8-10 reps",
+                instructions: "Form an inverted 'V' shape with your body. Lower your head towards the floor (aiming slightly in front of your hands). Push back up, focusing the effort on the shoulders (deltoids). This is a vital precursor to Handstand Push-ups.",
+                img: "https://placehold.co/400x400/9333ea/e5e7eb?text=PIKE+PUSH-UP"
+            },
+            pseudoplanchepushups: {
+                title: "Pseudo Planche Push-ups (Planche Prep)",
+                details: "3 sets of 8-10 reps",
+                instructions: "This is the core Planche primer. Start in a push-up position. Rotate your hands so your fingers point toward your feet. **Lean your entire body far forward** so your shoulders are over or even past your hands. Perform a push-up in this leaned position. This heavily loads the wrist and anterior shoulders, which is crucial for Planche development.",
+                img: "https://placehold.co/400x400/94a3b8/e5e7eb?text=PSEUDO+PLANCHE+PUSH-UP"
+            },
+            shoulderdislocates: {
+                title: "Shoulder Dislocates (Mobility)",
+                details: "3 sets of 10 reps",
+                instructions: "Hold a band or dowel/broomstick with a wide grip. Keeping your arms straight, slowly raise the dowel over your head and back down behind your body. Move to a narrower grip only if you can complete the full range of motion without bending elbows or straining. Improves shoulder flexibility for handstands.",
+                img: "https://placehold.co/400x400/374151/e5e7eb?text=SHOULDER+DISLOCATE"
+            },
+            squats: {
+                title: "Bodyweight Squats",
+                details: "4 sets of 15-20 reps",
+                instructions: "Stand shoulder-width apart. Push hips back and bend knees, lowering as if sitting in a chair. Maintain a straight back and keep your knees tracking over your feet. Go as low as possible while maintaining good form.",
+                img: "https://placehold.co/400x400/10b981/e5e7eb?text=SQUAT+FORM"
+            },
+            lunges: {
+                title: "Lunges",
+                details: "3 sets of 10-12 reps per leg",
+                instructions: "Step forward with one leg, lowering your hips until both knees are bent at a 90-degree angle. Ensure your front knee does not go past your toes. Push off your front foot to return to the start. Maintains balance and develops unilateral leg strength.",
+                img: "https://placehold.co/400x400/047857/e5e7eb?text=LUNGE+FORM"
+            },
+            glutebridges: {
+                title: "Glute Bridges",
+                details: "4 sets of 15-20 reps",
+                instructions: "Lie on your back with knees bent and feet flat. Drive your hips up toward the ceiling by squeezing your glutes. Create a straight line from your shoulders to your knees. Hold the peak contraction for a second, then lower slowly.",
+                img: "https://placehold.co/400x400/065f46/e5e7eb?text=GLUTE+BRIDGE"
+            },
+            hipflexorstretch: {
+                title: "Hip Flexor Stretch (Mobility)",
+                details: "Hold for 30 seconds per side",
+                instructions: "Kneel in a lunge position. Gently push your hips forward while tucking your tailbone under (posterior pelvic tilt) until you feel a deep stretch in the hip of the back leg. Essential for posture and lower body flexibility.",
+                img: "https://placehold.co/400x400/f59e0b/e5e7eb?text=HIP+FLEXOR+STRETCH"
+            },
+            boxbreathing: {
+                title: "Box Breathing",
+                details: "5 minutes",
+                instructions: "Inhale slowly for a count of 4. Hold your breath for a count of 4. Exhale slowly for a count of 4. Hold your breath again for a count of 4. Repeat. Helps calm the nervous system and improves focus.",
+                img: "https://placehold.co/400x400/dc2626/e5e7eb?text=BOX+BREATHING"
+            },
+            pullups: {
+                title: "Pull-ups",
+                details: "4 sets of 5-8 reps",
+                instructions: "Grasp a bar with an overhand grip, slightly wider than shoulder-width. Pull your chest toward the bar, leading with your chest and retracting your shoulder blades. Lower yourself slowly. Use a band or lower bar if assistance is needed.",
+                img: "https://placehold.co/400x400/7c3aed/e5e7eb?text=PULL-UP+FORM"
+            },
+            diamondpushups: {
+                title: "Diamond Push-ups",
+                details: "3 sets of 10-12 reps",
+                instructions: "Form a diamond shape with your thumbs and index fingers touching. Lower your chest down towards the diamond, keeping your elbows close to your body. This targets the triceps heavily.",
+                img: "https://placehold.co/400x400/4f46e5/e5e7eb?text=DIAMOND+PUSH-UP"
+            },
+            bulgariansplitsquats: {
+                title: "Bulgarian Split Squats",
+                details: "3 sets of 8-12 reps per leg",
+                instructions: "Place your back foot elevated on a bench or sturdy object. Lower your body down by bending the front knee, keeping your torso upright. Drive up through the front heel. Excellent for unilateral strength and leg stabilization.",
+                img: "https://placehold.co/400x400/c026d3/e5e7eb?text=BULGARIAN+SQUAT"
+            },
+            pistolsquats: {
+                title: "Pistol Squats (Progression)",
+                details: "3 sets of 5-6 reps per leg",
+                instructions: "Stand on one leg, extending the other straight out. Lower your hips down until your working leg is below parallel. Use support (door frame, pole, TRX) as a progression until you can do it freestanding. Requires significant strength and balance.",
+                img: "https://placehold.co/400x400/a855f7/e5e7eb?text=PISTOL+SQUAT+PROG"
+            },
+            plank: {
+                title: "Plank",
+                details: "3 sets of 30-60 seconds",
+                instructions: "Hold a rigid position on your forearms or hands, ensuring your body forms a straight line from head to heels. Squeeze your glutes and brace your core tightly. Avoid letting your hips sag or rise.",
+                img: "https://placehold.co/400x400/6366f1/e5e7eb?text=PLANK+HOLD"
+            },
+            catcow: {
+                title: "Cat-Cow Stretch (Mobility)",
+                details: "20 seconds of movement",
+                instructions: "Start on all fours. **Cat:** Exhale and round your spine toward the ceiling, tucking your pelvis. **Cow:** Inhale and arch your back, dropping your belly and lifting your chest and tailbone. Synchronize with your breath.",
+                img: "https://placehold.co/400x400/3b82f6/e5e7eb?text=CAT-COW+STRETCH"
+            },
+            pancake: {
+                title: "Hip/Back Flexibility (Pancake)",
+                details: "Hold for 60 seconds",
+                instructions: "Sit with legs spread wide. Maintain a straight back by actively tilting your pelvis forward (not rounding your spine). Lean forward from the hips. This is crucial for Press Handstand flexibility and inner thigh health. Use a cushion under your hips if needed to maintain a flat back.",
+                img: "https://placehold.co/400x400/2563eb/e5e7eb?text=PANCAKE+STRETCH"
+            },
+            handstand30s: {
+                title: "Handstand Practice",
+                details: "3 attempts of 30 seconds",
+                instructions: "Kick up to a wall or practice controlled freestanding attempts. Focus on a tight hollow body position: protracted shoulders, tucked pelvis, pointed toes. Breathing is key for the hold.",
+                img: "https://placehold.co/400x400/1d4ed8/e5e7eb?text=HANDSTAND+HOLD"
+            },
+            handstand45s: {
+                title: "Handstand Practice",
+                details: "3 attempts of 45 seconds",
+                instructions: "Continue focused practice. Work on shifting weight between hands to train balance control, minimizing wall reliance. Maintain hollow body. Duration is increasing for endurance.",
+                img: "https://placehold.co/400x400/3b82f6/e5e7eb?text=HANDSTAND+45s"
+            },
+            laterallegraises: {
+                title: "Lateral Leg Raises",
+                details: "3 sets of 15-20 reps per side",
+                instructions: "Lie on your side with legs straight. Slowly raise your top leg straight up towards the ceiling, leading with the heel. Control the movement both up and down. Focus on the hip abductors (outer thigh/hip).",
+                img: "https://placehold.co/400x400/059669/e5e7eb?text=LATERAL+LEG+RAISE"
+            },
+            dynamicstretching: {
+                title: "Dynamic Stretching Routine",
+                details: "10-15 minutes",
+                instructions: "Perform movements that mimic your workout motions but at a lower intensity. Examples: arm circles, torso twists, leg swings (front-to-back and side-to-side), and light jumping jacks. Do not hold positions; keep moving.",
+                img: "https://placehold.co/400x400/d97706/e5e7eb?text=DYNAMIC+WARMUP"
+            },
+            tricepstretch: {
+                title: "Tricep Stretch (Mobility)",
+                details: "Hold for 20 seconds per side",
+                instructions: "Bend your arm and reach your hand down your back. Use your opposite hand to gently pull the elbow back, deepening the stretch on the tricep and shoulder. Important for overhead stability.",
+                img: "https://placehold.co/400x400/6b7280/e5e7eb?text=TRICEP+STRETCH"
+            },
+            chinups: {
+                title: "Chin-ups",
+                details: "3 sets of 6-8 reps",
+                instructions: "Grasp a bar with an underhand (supinated) grip, hands shoulder-width apart. Pull your chin above the bar. Focus on biceps and lats. Lower slowly. Use assistance if necessary.",
+                img: "https://placehold.co/400x400/111827/e5e7eb?text=CHIN-UP+FORM"
+            },
+            legraises: {
+                title: "Leg Raises",
+                details: "4 sets of 12-15 reps",
+                instructions: "Lie on your back, keeping your lower back pressed into the floor (avoiding an arch). Slowly raise your straight legs until they are vertical, then slowly lower them without letting them touch the ground. Focus on lower core engagement.",
+                img: "https://placehold.co/400x400/0a7350/e5e7eb?text=LEG+RAISES"
+            },
+            shoulderwristmobility: {
+                title: "Shoulder & Wrist Mobility",
+                details: "10 minutes",
+                instructions: "Dedicated wrist warm-up (circles, leans, stretches) and shoulder circles (small and large) to prepare the joints for load-bearing exercises like the handstand. *Crucial for injury prevention.*",
+                img: "https://placehold.co/400x400/36d7b7/e5e7eb?text=WRIST+MOBILITY"
+            },
+            lightyoga: {
+                title: "Light Yoga / Stretching",
+                details: "30 minutes",
+                instructions: "Focus on gentle, full-body poses like Downward Dog, Child's Pose, and low lunges. This is for recovery, not intense straining. Improves circulation and flexibility.",
+                img: "https://placehold.co/400x400/fcd34d/e5e7eb?text=LIGHT+YOGA"
+            },
+            deepbreathing: {
+                title: "Deep Belly Breathing",
+                details: "5-10 minutes",
+                instructions: "Lie down and place one hand on your chest and one on your belly. Inhale deeply through your nose, expanding your belly (diaphragm). Exhale completely through your mouth. Helps relax the muscles and aid recovery.",
+                img: "https://hold.co/400x400/9ca3af/e5e7eb?text=BELLY+BREATHING"
+            },
+            spinaltwists: {
+                title: "Supine Spinal Twists",
+                details: "Hold 30 seconds per side",
+                instructions: "Lie on your back, extend your arms wide. Bring one knee up and cross it over your body, trying to keep both shoulders on the floor. Turn your head in the opposite direction of your knee. Stretches the lower back, glutes, and hips.",
+                img: "https://placehold.co/400x400/4c1d95/e5e7eb?text=SPINAL+TWIST"
+            },
+            butterflystretch: {
+                title: "Butterfly Stretch (Baddha Konasana)",
+                details: "Hold 45 seconds",
+                instructions: "Sit up tall, bring the soles of your feet together, and let your knees fall out to the sides. Use your hands to gently press your knees down, focusing on opening the **inner thighs (adductors)** and hips. Maintain a straight spine.",
+                img: "https://placehold.co/400x400/5b21b6/e5e7eb?text=BUTTERFLY+STRETCH"
+            },
+            necktilts: {
+                title: "Neck Tilts & Circles",
+                details: "3 sets of 10 reps each direction",
+                instructions: "Slowly tilt your head ear-to-shoulder, chin-to-chest, and perform gentle, slow half-circles (avoid full circles to protect the spine). Focus on smooth, pain-free movement to increase **neck mobility**.",
+                img: "https://placehold.co/400x400/7e22ce/e5e7eb?text=NECK+MOBILITY"
+            },
+            seatedforwardfold: {
+                title: "Seated Forward Fold (Paschimottanasana)",
+                details: "Hold 45 seconds",
+                instructions: "Sit with legs straight out in front of you. Hinge at the hips (keep your back flat, don't round) and reach towards your feet. Focus on stretching the **hamstrings** and **entire back chain**.",
+                img: "https://placehold.co/400x400/4338ca/e5e7eb?text=FORWARD+FOLD"
+            },
+            threadtheneedle: {
+                title: "Thread the Needle",
+                details: "Hold 30 seconds per side",
+                instructions: "Start on all fours. Thread one arm under your chest, palm up, resting your shoulder and head on the floor. Use the other hand for support. This is excellent for opening the **thoracic (upper) spine** and **shoulder capsule**.",
+                img: "https://placehold.co/400x400/4f46e5/e5e7eb?text=THREAD+THE+NEEDLE"
+            }
+        };
+
+        const modal = document.getElementById('exercise-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDetails = document.getElementById('modal-details');
+        const modalInstructions = document.getElementById('modal-instructions');
+        const modalImage = document.getElementById('modal-image');
+
+        function openModal(exerciseKey) {
+            const data = exerciseData[exerciseKey];
+            if (data) {
+                modalTitle.textContent = data.title;
+                modalDetails.textContent = data.details;
+                modalInstructions.textContent = data.instructions;
+                modalImage.src = data.img;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Add event listeners to all exercise items
+        document.querySelectorAll('.exercise-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const exerciseKey = item.getAttribute('data-exercise');
+                if (exerciseKey) {
+                    openModal(exerciseKey);
+                }
+            });
+        });
+
+        // Close modal when clicking outside of it
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
